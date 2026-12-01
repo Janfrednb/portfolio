@@ -29,6 +29,13 @@ const projectsBase = [
     image: "/screenshots/solutar.png",
   },
   {
+    key: "agenda" as const,
+    name: "Agenda de Viajes",
+    tech: "React · TypeScript · Node · Express · Prisma · PostgreSQL · Cloudflare R2 · Claude API",
+    image: "/screenshots/agenda.png",
+    aspect: "aspect-[2160/1113]",
+  },
+  {
     key: "lifeos" as const,
     name: "Life OS",
     tech: "React · TypeScript · Node · Express · Prisma · PostgreSQL · Claude API",
@@ -71,6 +78,18 @@ export default function OtherProjects() {
           const accent = accents[i % accents.length];
           const info = t.other.projects[project.key];
           const tech = "tech" in info ? info.tech : project.tech;
+          const name = "name" in info && info.name ? info.name : project.name;
+          const demoUrl = "demoUrl" in project ? project.demoUrl : undefined;
+          const repoUrl = "repoUrl" in project ? project.repoUrl : undefined;
+          const href = demoUrl ?? repoUrl;
+          const frame = (
+            <BrowserFrame
+              src={project.image}
+              alt={`${name} screenshot`}
+              accent={accent}
+              aspect={"aspect" in project ? project.aspect : undefined}
+            />
+          );
           return (
             <Reveal key={project.name} delay={i * 100}>
               <div
@@ -79,20 +98,19 @@ export default function OtherProjects() {
                 }`}
               >
                 <Tilt className="w-full sm:w-3/5">
-                  <a
-                    href={project.demoUrl ?? project.repoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="block"
-                    data-cursor-label={t.other.viewProject}
-                  >
-                    <BrowserFrame
-                      src={project.image}
-                      alt={`${project.name} screenshot`}
-                      accent={accent}
-                      aspect={"aspect" in project ? project.aspect : undefined}
-                    />
-                  </a>
+                  {href ? (
+                    <a
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block"
+                      data-cursor-label={t.other.viewProject}
+                    >
+                      {frame}
+                    </a>
+                  ) : (
+                    frame
+                  )}
                 </Tilt>
                 <div className="w-full sm:w-2/5">
                   <h3 className={`text-2xl font-semibold ${accentText[accent]}`}>
@@ -105,9 +123,9 @@ export default function OtherProjects() {
                     {tech}
                   </p>
                   <div className="mt-4 flex gap-4 text-sm font-medium">
-                    {project.demoUrl && (
+                    {demoUrl && (
                       <a
-                        href={project.demoUrl}
+                        href={demoUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="text-zinc-950 underline underline-offset-2 dark:text-zinc-50"
@@ -115,9 +133,9 @@ export default function OtherProjects() {
                         {t.other.demo}
                       </a>
                     )}
-                    {project.repoUrl && (
+                    {repoUrl && (
                       <a
-                        href={project.repoUrl}
+                        href={repoUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="text-zinc-500 underline underline-offset-2 dark:text-zinc-400"

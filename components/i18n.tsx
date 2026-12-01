@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 
-type ProjectCopy = { description: string; tech?: string };
+type ProjectCopy = { description: string; tech?: string; name?: string };
 
 type Translations = {
   nav: { gymvibe: string; proyectos: string; testimonios: string; sobreMi: string; stack: string; contacto: string; openMenu: string; share: string; copied: string; shareText: string };
@@ -25,7 +25,7 @@ type Translations = {
     demo: string;
     code: string;
     viewProject: string;
-    projects: { reservista: ProjectCopy; solutar: ProjectCopy; lifeos: ProjectCopy; microtaller: ProjectCopy; citas: ProjectCopy };
+    projects: { reservista: ProjectCopy; solutar: ProjectCopy; agenda: ProjectCopy; lifeos: ProjectCopy; microtaller: ProjectCopy; citas: ProjectCopy };
   };
   testimonials: { badge: string; title: string; subtitle: string; drag: string; prev: string; next: string; leaveOne: string; readMore: string; close: string };
   review: {
@@ -89,6 +89,10 @@ const translations: Record<"es" | "en", Translations> = {
       projects: {
         reservista: { description: "Sistema de gestión integral para el Club de Tiro El Reservista: clientes, facturación, caja, inventario, catálogo, control de membresías, usuarios con roles y auditoría. En producción." },
         solutar: { description: "Plataforma web para Solutar, empresa de Seguridad y Salud en el Trabajo (SST) en Colombia. Gestiona inspecciones de equipos para trabajo en alturas: portal de administración, portal de clientes y generación de actas en PDF.", tech: "HTML · Tailwind CSS" },
+        agenda: {
+          name: "Agenda de Viajes",
+          description: "App a la medida para una gerente que vive entre viajes, ferias y visitas a proveedores: agenda por año, mes y semana, legalización de gastos con soportes en PDF, actas de reunión generadas con IA a partir de sus notas y sincronización con Google Calendar. Su asistente tiene acceso de solo lectura y se entra con enlace personal, sin contraseñas.",
+        },
         lifeos: {
           description: "App personal para centralizar la vida diaria: hábitos con calendario mensual, finanzas, registro de ánimo con sugerencias generadas por IA (Claude), tablero Kanban con drag & drop y un dashboard que cruza ánimo y hábitos. Instalable como PWA.",
         },
@@ -179,6 +183,10 @@ const translations: Record<"es" | "en", Translations> = {
       projects: {
         reservista: { description: "Full management system for the El Reservista shooting club: clients, billing, cash register, inventory, catalog, membership control, role-based users, and an audit log. Live in production." },
         solutar: { description: "Web platform for Solutar, an Occupational Health and Safety (OHS) company in Colombia. Manages equipment inspections for work-at-height safety: admin dashboard, client portal, and PDF inspection reports.", tech: "HTML · Tailwind CSS" },
+        agenda: {
+          name: "Travel Planner",
+          description: "Custom app for a manager who lives between trips, trade fairs and supplier visits: yearly, monthly and weekly agenda, expense reports with PDF receipts, AI-generated meeting minutes from her notes, and Google Calendar sync. Her assistant gets read-only access, and sign-in is a personal link with no passwords.",
+        },
         lifeos: {
           description: "Personal app to centralize everyday life: habits with a monthly calendar, finances, mood tracking with AI-generated suggestions (Claude), a drag-and-drop Kanban board, and a dashboard that correlates mood and habits. Installable as a PWA.",
         },
