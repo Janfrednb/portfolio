@@ -5,16 +5,9 @@ import BrowserFrame from "./BrowserFrame";
 import Badge from "./Badge";
 import Tilt from "./Tilt";
 import { useLanguage } from "./i18n";
+import { featuredProject } from "./projects-data";
 
-const stack = [
-  "HTML5",
-  "JavaScript",
-  "Firebase",
-  "Firestore",
-  "Tailwind CSS",
-  "Chart.js",
-  "FullCalendar",
-];
+const { stack } = featuredProject;
 
 export default function FeaturedProject() {
   const { t } = useLanguage();
@@ -24,24 +17,24 @@ export default function FeaturedProject() {
       <Reveal>
         <Badge>{t.featured.badge}</Badge>
         <h2 className="mt-4 text-3xl font-semibold tracking-tight text-zinc-950 sm:text-4xl dark:text-zinc-50">
-          GymVibe
+          {featuredProject.name}
         </h2>
       </Reveal>
 
       <Reveal delay={100} className="mt-8">
         <Tilt>
           <a
-            href="https://fitsaas-e9f94.web.app/index.html"
+            href={featuredProject.url}
             target="_blank"
             rel="noopener noreferrer"
             className="group block"
             data-cursor-label={t.featured.viewProject}
           >
             <BrowserFrame
-              src="/screenshots/gymvibe-dashboard.png"
-              alt="GymVibe dashboard screenshot"
+              src={featuredProject.image}
+              alt={`${featuredProject.name} dashboard screenshot`}
               accent="fuchsia"
-              aspect="aspect-[1912/937]"
+              aspect={featuredProject.aspect}
             />
           </a>
         </Tilt>
@@ -63,7 +56,7 @@ export default function FeaturedProject() {
             ))}
           </div>
           <a
-            href="https://fitsaas-e9f94.web.app/index.html"
+            href={featuredProject.url}
             target="_blank"
             rel="noopener noreferrer"
             className="mt-4 inline-block text-sm font-medium text-zinc-950 underline underline-offset-2 dark:text-zinc-50"
