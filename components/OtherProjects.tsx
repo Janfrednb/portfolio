@@ -5,6 +5,7 @@ import BrowserFrame from "./BrowserFrame";
 import Badge from "./Badge";
 import Tilt from "./Tilt";
 import { useLanguage } from "./i18n";
+import { otherProjects as projectsBase } from "./projects-data";
 
 const accents = ["violet", "fuchsia", "orange"] as const;
 const accentText: Record<(typeof accents)[number], string> = {
@@ -13,54 +14,6 @@ const accentText: Record<(typeof accents)[number], string> = {
   orange: "text-orange-600 dark:text-orange-400",
 };
 
-const projectsBase = [
-  {
-    key: "reservista" as const,
-    name: "Polígono El Reservista",
-    tech: "React · Node · Express · Prisma · PostgreSQL",
-    demoUrl: "https://app.elreservista.co",
-    image: "/screenshots/reservista.png",
-    aspect: "aspect-[1919/802]",
-  },
-  {
-    key: "solutar" as const,
-    name: "Solutar",
-    demoUrl: "https://www.solutar.com.co",
-    image: "/screenshots/solutar.png",
-  },
-  {
-    key: "agenda" as const,
-    name: "Agenda de Viajes",
-    tech: "React · TypeScript · Node · Express · Prisma · PostgreSQL · Cloudflare R2 · Claude API",
-    image: "/screenshots/agenda.png",
-    aspect: "aspect-[2160/1113]",
-  },
-  {
-    key: "lifeos" as const,
-    name: "Life OS",
-    tech: "React · TypeScript · Node · Express · Prisma · PostgreSQL · Claude API",
-    demoUrl: "https://life-os-frontend-coral.vercel.app",
-    repoUrl: "https://github.com/Janfrednb/life-os",
-    image: "/screenshots/life-os.png",
-    aspect: "aspect-[1528/674]",
-  },
-  {
-    key: "microtaller" as const,
-    name: "MicroTaller",
-    tech: "Python · Flask · Bootstrap",
-    demoUrl: "https://microsoftware-taller.onrender.com/",
-    repoUrl: "https://github.com/Janfrednb/microsoftware-taller",
-    image: "/screenshots/microsoftware.png",
-  },
-  {
-    key: "citas" as const,
-    name: "Gestión de Citas",
-    tech: "React · Flask · SQLAlchemy",
-    repoUrl: "https://github.com/Janfrednb/api-gestion-citas",
-    image: "/screenshots/api-citas.png",
-    aspect: "aspect-[1904/534]",
-  },
-];
 
 export default function OtherProjects() {
   const { t } = useLanguage();

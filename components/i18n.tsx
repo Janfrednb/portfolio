@@ -4,7 +4,7 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from "
 
 type ProjectCopy = { description: string; tech?: string; name?: string };
 
-type Translations = {
+export type Translations = {
   nav: { gymvibe: string; proyectos: string; testimonios: string; sobreMi: string; stack: string; contacto: string; openMenu: string; share: string; copied: string; shareText: string };
   hero: {
     greeting: string;
@@ -56,6 +56,7 @@ type Translations = {
   about: { badge: string; title: string; paragraph: string };
   stack: { badge: string };
   contact: { badge: string; title: string; subtitle: string };
+  intro: { scroll: string; skip: string; phrase: string; loading: string; credit: string; backToTop: string };
 };
 
 const translations: Record<"es" | "en", Translations> = {
@@ -152,6 +153,7 @@ const translations: Record<"es" | "en", Translations> = {
       title: "Contacto",
       subtitle: "¿Tienes un proyecto en mente? Convirtámoslo en software.",
     },
+    intro: { scroll: "Desliza para despegar", skip: "Saltar intro", phrase: "El cielo es el límite", loading: "Preparando el despegue", credit: "Modelo 3D: NASA", backToTop: "Volver al despegue" },
   },
   en: {
     nav: { gymvibe: "GymVibe", proyectos: "Projects", testimonios: "Testimonials", sobreMi: "About", stack: "Stack", contacto: "Contact", openMenu: "Open menu", share: "Share", copied: "Link copied!", shareText: "Check out my portfolio: I turn ideas into software." },
@@ -246,6 +248,7 @@ const translations: Record<"es" | "en", Translations> = {
       title: "Contact",
       subtitle: "Have a project in mind? Let's turn it into software.",
     },
+    intro: { scroll: "Scroll to launch", skip: "Skip intro", phrase: "The sky is the limit", loading: "Preparing for launch", credit: "3D model: NASA", backToTop: "Back to launch" },
   },
 };
 
@@ -283,6 +286,19 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   return (
     <LanguageContext.Provider value={{ lang, toggle, t: translations[lang] }}>
+      {children}
+    </LanguageContext.Provider>
+  );
+}
+
+/**
+ * Proveedor de solo lectura con un idioma fijo. Sirve para pintar componentes
+ * reales en otra raíz de React (p. ej. la pantalla del portátil 3D, que drei
+ * monta aparte y no hereda el contexto).
+ */
+export function StaticLanguageProvider({ lang, children }: { lang: Lang; children: ReactNode }) {
+  return (
+    <LanguageContext.Provider value={{ lang, toggle: () => {}, t: translations[lang] }}>
       {children}
     </LanguageContext.Provider>
   );

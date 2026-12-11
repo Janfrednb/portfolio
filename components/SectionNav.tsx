@@ -32,10 +32,10 @@ export default function SectionNav() {
         entries.forEach((entry) => {
           ratiosRef.current[entry.target.id] = entry.intersectionRatio;
         });
-        const topId = Object.entries(ratiosRef.current).sort((a, b) => b[1] - a[1])[0]?.[0];
-        if (topId) {
-          setActiveId(topId === "top" ? "hero" : topId);
-        }
+        const [topId, ratio] = Object.entries(ratiosRef.current).sort((a, b) => b[1] - a[1])[0] ?? [];
+        // Ninguna sección a la vista (p. ej. en la intro 3D) → el primer punto.
+        if (!topId || !ratio) setActiveId("hero");
+        else setActiveId(topId === "top" ? "hero" : topId);
       },
       { threshold: [0.2, 0.4, 0.6, 0.8] }
     );
@@ -52,7 +52,8 @@ export default function SectionNav() {
   return (
     <nav
       aria-label="Section navigation"
-      className="fixed top-1/2 right-6 z-40 hidden -translate-y-1/2 flex-col items-center gap-4 sm:flex"
+      // site-content: aparece con la página (oculta durante la intro y el final 3D; ver MacFrame).
+      className="site-content fixed top-1/2 right-6 z-40 hidden -translate-y-1/2 flex-col items-center gap-4 sm:flex"
     >
       {SECTION_IDS.map((id) => {
         const isActive = activeId === id;

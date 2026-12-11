@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import dynamic from "next/dynamic";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ReactLogo, NextLogo, FirebaseLogo, TypeScriptLogo, TailwindLogo } from "./Logos";
 import { useLanguage } from "./i18n";
 import Magnetic from "./Magnetic";
@@ -11,13 +11,28 @@ const ParticleText = dynamic(() => import("./ParticleText"), { ssr: false });
 
 const techIcons = [ReactLogo, NextLogo, FirebaseLogo, TypeScriptLogo, TailwindLogo];
 
-export default function Hero() {
+/** Evento que lanza la intro 3D cuando el marco del MacBook se arma y el Hero aparece. */
+export const INTRO_REVEAL_EVENT = "intro:reveal";
+
+/**
+ * @param preview copia visual para la pantalla del portátil 3D: sin id (no
+ * duplica el ancla #top) y sin el efecto de partículas.
+ */
+export default function Hero({ preview = false }: { preview?: boolean }) {
   const { t } = useLanguage();
   const [highlightRevealed, setHighlightRevealed] = useState(true);
-  const [showParticles, setShowParticles] = useState(true);
+  // Las partículas de "ideas" se disparan cuando el Hero se ve de verdad
+  // (al terminar la intro), no al cargar la página.
+  const [showParticles, setShowParticles] = useState(false);
+  useEffect(() => {
+    if (preview) return;
+    const play = () => setShowParticles(true);
+    window.addEventListener(INTRO_REVEAL_EVENT, play);
+    return () => window.removeEventListener(INTRO_REVEAL_EVENT, play);
+  }, [preview]);
 
   return (
-    <section id="top" className="bg-dot-grid relative isolate overflow-hidden px-6 py-20 sm:py-28">
+    <section id={preview ? undefined : "top"} className="bg-dot-grid relative isolate overflow-hidden px-6 py-20 sm:py-28">
       <div className="pointer-events-none absolute inset-0 -z-10">
         <div className="animate-blob absolute -top-20 left-1/4 h-72 w-72 rounded-full bg-fuchsia-400/30 blur-3xl dark:bg-fuchsia-500/25" />
         <div className="animate-blob animation-delay-2000 absolute top-1/3 right-1/4 h-72 w-72 rounded-full bg-violet-400/30 blur-3xl dark:bg-violet-500/25" />

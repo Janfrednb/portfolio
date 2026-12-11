@@ -5,11 +5,14 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  /* Color de marca (fuchsia-500, el acento más usado del sitio). */
+  --brand-primary: #d946ef;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-brand: var(--brand-primary);
   --font-sans: var(--font-geist-mono);
   --font-mono: var(--font-geist-mono);
 }
@@ -91,4 +94,95 @@ body {
 .custom-cursor-active,
 .custom-cursor-active * {
   cursor: none !important;
+}
+
+/* ──────────────────────────────────────────────────────────────
+ * MARCO DEL MACBOOK (components/rocket-intro/MacFrame.tsx)
+ * --f = 0 desarmado → 1 armado. --frame-inset / --frame-radius los
+ * escribe MacFrame en <html> (la barra de navegación también los usa).
+ * ────────────────────────────────────────────────────────────── */
+.mac-frame {
+  --f: 0;
+  --bezel-color: #050506;
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Interior de la pantalla. Su sombra (100vmax de spread) pinta todo lo que
+   queda fuera de ella: ese es el bisel negro, con esquinas redondeadas. */
+.mac-frame__screen {
+  position: absolute;
+  inset: var(--frame-inset, 0px);
+  border-radius: var(--frame-radius, 0px);
+  box-shadow:
+    0 0 0 100vmax var(--bezel-color),
+    inset 0 0 0 1px rgb(255 255 255 / 0.06);
+}
+
+/* Canto de aluminio de la tapa, en el borde mismo del viewport. */
+.mac-frame__rim {
+  position: absolute;
+  inset: 0;
+  opacity: var(--f);
+  box-shadow:
+    inset 0 0 0 2px #c3c6ce,
+    inset 0 0 0 3px #7d8089;
+}
+
+/* Muesca: baja desde el borde superior mientras el marco se arma. */
+.mac-frame__notch {
+  position: absolute;
+  top: calc(var(--frame-inset, 0px) - 1px);
+  left: 50%;
+  display: flex;
+  height: 20px;
+  width: 156px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0 0 10px 10px;
+  background: var(--bezel-color);
+  transform: translate(-50%, calc((var(--f) - 1) * 160%));
+}
+.mac-frame__camera {
+  height: 7px;
+  width: 7px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 35% 35%, #3b4a6b 0%, #141a28 55%, #0a0c12 100%);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.04);
+}
+@media (max-width: 767px) {
+  .mac-frame__notch {
+    height: 14px;
+    width: 84px;
+    border-radius: 0 0 7px 7px;
+  }
+  .mac-frame__camera {
+    height: 5px;
+    width: 5px;
+  }
+}
+
+/* La barra de scroll quedaría FUERA del marco y rompería la ilusión de que
+   tu pantalla es la del MacBook. El scroll (rueda, teclado, táctil) sigue igual. */
+html {
+  scrollbar-width: none;
+}
+html::-webkit-scrollbar {
+  display: none;
+}
+
+/* Contenido real de la página: aparece cuando termina la intro 3D. */
+.site-content {
+  opacity: var(--content-opacity, 1);
+  pointer-events: var(--content-events, auto);
+}
+
+/* Copia de la página dentro de la pantalla 3D: sin animación de entrada
+   (si no, las secciones aparecerían tarde y no coincidirían con la real). */
+.screen-preview .reveal {
+  opacity: 1;
+  animation: none;
 }
