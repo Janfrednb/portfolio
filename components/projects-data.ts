@@ -6,9 +6,15 @@
 
 export const featuredProject = {
   name: "GymVibe",
-  url: "https://fitsaas-e9f94.web.app/index.html",
-  image: "/screenshots/gymvibe-dashboard.png",
-  aspect: "aspect-[1912/937]",
+  url: "https://gymvibe.com.co",
+  // Con más de una imagen, el marco se muestra como carrusel.
+  images: [
+    "/screenshots/gymvibe-landing.jpg",
+    "/screenshots/gymvibe-dashboard.jpg",
+    "/screenshots/gymvibe-agenda.jpg",
+    "/screenshots/gymvibe-miembros.jpg",
+  ],
+  aspect: "aspect-[1554/726]",
   stack: ["HTML5", "JavaScript", "Firebase", "Firestore", "Tailwind CSS", "Chart.js", "FullCalendar"],
 };
 
