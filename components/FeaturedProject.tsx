@@ -31,8 +31,8 @@ export default function FeaturedProject() {
             data-cursor-label={t.featured.viewProject}
           >
             <BrowserFrame
-              src={featuredProject.image}
-              alt={`${featuredProject.name} dashboard screenshot`}
+              src={featuredProject.images}
+              alt={`${featuredProject.name} screenshot`}
               accent="fuchsia"
               aspect={featuredProject.aspect}
             />
